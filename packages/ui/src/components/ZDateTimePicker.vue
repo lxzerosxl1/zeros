@@ -3,8 +3,14 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, useAttrs, watch } 
 import flatpickr from 'flatpickr'
 import type { Instance } from 'flatpickr/dist/types/instance'
 import type { Options } from 'flatpickr/dist/types/options'
-import { Spanish } from 'flatpickr/dist/l10n/es'
+import type { CustomLocale } from 'flatpickr/dist/types/locale'
+// Versión ESM del idioma español (la de dist/l10n es UMD y falla en algunos bundlers); no trae tipos propios
+// @ts-ignore
+import { Spanish as SpanishEsm } from 'flatpickr/dist/esm/l10n/es.js'
+
 import 'flatpickr/dist/flatpickr.css'
+
+const Spanish = SpanishEsm as CustomLocale
 
 // Calendario en español por defecto (se puede cambiar con config.locale)
 flatpickr.localize(Spanish)

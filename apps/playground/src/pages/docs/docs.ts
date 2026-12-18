@@ -21,10 +21,10 @@ export const sections: DocSection[] = [
   },
   {
     id: 'instalacion', title: 'Instalación', icon: 'download',
-    intro: 'El repositorio es un monorepo con pnpm: el paquete del framework vive en packages/ui y esta app de ejemplo en apps/playground.',
+    intro: 'Zeros se publica como paquete privado en GitHub Packages (@lxzerosxl1/zeros-ui) y se instala con el alias @zeros/ui. Lo más simple es crear el proyecto desde el starter, que ya lo trae configurado.',
     code: [
-      { lang: 'bash', code: 'pnpm install\npnpm dev        # abre la app de ejemplo\npnpm build      # compila y revisa tipos' },
-      { lang: 'ts', code: "// main.ts de tu app\nimport { createApp } from 'vue'\nimport { createZeros } from '@zeros/ui'\nimport '@zeros/ui/styles'\nimport App from './App.vue'\n\ncreateApp(App).use(createZeros()).mount('#app')" },
+      { lang: 'bash', code: '# .npmrc del proyecto (token con permiso read:packages en GITHUB_TOKEN)\n@lxzerosxl1:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}\n\n# instalar\npnpm add @zeros/ui@npm:@lxzerosxl1/zeros-ui vue vue-router vuetify\npnpm add -D vite @vitejs/plugin-vue vite-plugin-vuetify sass-embedded\n\n# actualizar a la última versión\npnpm update @zeros/ui' },
+      { lang: 'ts', code: "// main.ts (los estilos se cargan solos)\nimport { createApp } from 'vue'\nimport { createZeros } from '@zeros/ui'\nimport App from './App.vue'\n\ncreateApp(App).use(createZeros()).mount('#app')" },
     ],
   },
   {

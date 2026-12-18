@@ -1,21 +1,53 @@
 {
-  "name": "@zeros/ui",
+  "name": "@lxzerosxl1/zeros-ui",
   "version": "0.1.0",
-  "private": true,
+  "description": "Zeros — framework de componentes UI para paneles y apps internas (Vue 3 + Vuetify 4)",
+  "license": "UNLICENSED",
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lxzerosxl1/zeros.git",
+    "directory": "packages/ui"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./editor": "./src/editor.ts",
-    "./swiper": "./src/swiper.ts",
-    "./calendar": "./src/calendar.ts",
-    "./map": "./src/map.ts",
-    "./chart-types": "./src/chart-types.ts",
-    "./styles": "./src/styles/main.scss"
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./editor": {
+      "types": "./dist/types/editor.d.ts",
+      "import": "./dist/editor.js"
+    },
+    "./swiper": {
+      "types": "./dist/types/swiper.d.ts",
+      "import": "./dist/swiper.js"
+    },
+    "./calendar": {
+      "types": "./dist/types/calendar.d.ts",
+      "import": "./dist/calendar.js"
+    },
+    "./map": {
+      "types": "./dist/types/map.d.ts",
+      "import": "./dist/map.js"
+    },
+    "./chart-types": {
+      "types": "./dist/types/chart-types.d.ts",
+      "import": "./dist/chart-types.js"
+    }
   },
   "scripts": {
-    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && vue-tsc -p tsconfig.build.json && vite build",
+    "prepublishOnly": "pnpm build"
   },
   "peerDependencies": {
     "vue": "^3.5.0",
@@ -45,8 +77,12 @@
   },
   "devDependencies": {
     "@types/leaflet": "1.9.23",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "sass-embedded": "^1.109.0",
     "typescript": "~5.9.3",
     "vite": "^8.4.2",
+    "vite-plugin-lib-inject-css": "^2.2.2",
+    "vite-plugin-vuetify": "^2.1.3",
     "vue": "^3.5.47",
     "vue-router": "^5.7.1",
     "vue-tsc": "^3.4.1",
