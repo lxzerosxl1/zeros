@@ -1,0 +1,16 @@
+{
+  "name": "zeros",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Zeros \u2014 framework personal de componentes UI (Vue 3 + Vuetify)",
+  "scripts": {
+    "dev": "pnpm --filter playground dev",
+    "build": "pnpm --filter playground build",
+    "preview": "pnpm --filter playground preview",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@12.29.0"
+}

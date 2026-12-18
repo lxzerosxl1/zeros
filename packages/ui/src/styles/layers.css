@@ -1,0 +1,4 @@
+/* Fija el orden de las capas CSS de Vuetify antes de que se cargue cualquier estilo.
+   Sin esto, el CSS de un componente puede cargarse antes que vuetify/styles y
+   la capa "vuetify-core" (reset) termina ganándole a nuestros overrides. */
+@layer vuetify-core, vuetify-components, vuetify-overrides, vuetify-utilities, vuetify-final;

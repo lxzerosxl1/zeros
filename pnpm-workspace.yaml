@@ -1,0 +1,9 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+allowBuilds:
+  "@parcel/watcher": true
+minimumReleaseAgeExclude:
+  - "@fontsource/inter@5.3.2"
+  - vue-router@5.7.1
+  - "@lucide/vue@1.91.0"
